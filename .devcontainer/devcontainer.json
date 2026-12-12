@@ -65,6 +65,7 @@
   "customizations": {
     "vscode": {
       "settings": {
+        "terminal.integrated.cwd": "/docker-ros/ws/src/target",
         "ROS2.rosSetupScript": "/docker-ros/ws/install/setup.bash"
       },
       "extensions": [

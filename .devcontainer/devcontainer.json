@@ -22,13 +22,16 @@
   // set up git pre-commit hooks
   "postCreateCommand": "bash -lc 'if command -v pre-commit >/dev/null 2>&1 && [ -f .pre-commit-config.yaml ]; then pre-commit install --install-hooks; fi'",
 
-  // mount VS Code workspace to docker-ros workspace
-  "workspaceMount": "source=${localWorkspaceFolder},target=/docker-ros/ws/src/target,type=bind",
-  "workspaceFolder": "/docker-ros/ws/src/target",
+  // disable the default mount and deduplicate matching workspace targets below
+  "workspaceMount": "",
+  "workspaceFolder": "${localWorkspaceFolder}",
 
-  // mount host AI auth/config into container to persist login
+  // mount the checkout for docker-ros and preserve host and legacy Codex paths
   "mounts": [
     "source=${localEnv:HOME}/.claude,target=/home/dockeruser/.claude,type=bind",
+    "source=${localWorkspaceFolder},target=/docker-ros/ws/src/target,type=bind",
+    "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+    "source=${localEnv:HOME}/.codex,target=${localEnv:HOME}/.codex,type=bind",
     "source=${localEnv:HOME}/.codex,target=/home/dockeruser/.codex,type=bind"
   ],
 
@@ -45,6 +48,8 @@
   ],
 
   "containerEnv": {
+    "CODEX_HOME": "${localEnv:HOME}/.codex",
+
     // allow global pip installs (required by rosdep)
     "PIP_BREAK_SYSTEM_PACKAGES": "1",
 

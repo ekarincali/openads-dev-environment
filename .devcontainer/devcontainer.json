@@ -32,7 +32,8 @@
     "source=${localWorkspaceFolder},target=/docker-ros/ws/src/target,type=bind",
     "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
     "source=${localEnv:HOME}/.codex,target=${localEnv:HOME}/.codex,type=bind",
-    "source=${localEnv:HOME}/.codex,target=/home/dockeruser/.codex,type=bind"
+    "source=${localEnv:HOME}/.codex,target=/home/dockeruser/.codex,type=bind",
+    "source=${localEnv:HOME}/.ssh,target=/home/dockeruser/.ssh,type=bind",
   ],
 
   "runArgs": [

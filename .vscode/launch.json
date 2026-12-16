@@ -16,6 +16,9 @@
       "cwd": "${env:WORKSPACE}",
       "externalConsole": false,
       "MIMode": "gdb",
+      "sourceFileMap": {
+        "/docker-ros/ws/src/target": "${workspaceFolder}"
+      },
       "setupCommands": [
         {
           "description": "Enable pretty-printing for gdb",
@@ -29,6 +32,9 @@
       "type": "ros2",
       "request": "launch",
       "preLaunchTask": "Build",
+      "sourceFileMap": {
+        "/docker-ros/ws/src/target": "${workspaceFolder}"
+      },
       "target": "${env:WORKSPACE}/install/${input:package}/share/${input:package}/launch/${input:launch_file}"
     },
     {
